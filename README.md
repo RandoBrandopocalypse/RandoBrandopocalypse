@@ -1,19 +1,31 @@
-# Turnkey AI Sovereignty for Skeptics
+# Hi, I'm RandoBrandopocalypse
 
-Most everyday people are hesitant to let autonomous AI agents into their lives—and they're right to be. Unchecked agents burn money on runaway tokens, fall for internet scams and indirect prompt injections, and take irreversible actions without human accountability.
+![status: experimental](https://img.shields.io/badge/status-experimental-orange) ![active development](https://img.shields.io/badge/active-development-blue)
 
-**Turnkey AI Sovereignty** is an open-source, zero-dependency, contract-bound safety stack that gives normal people **99% of the leverage of a multi-agent workforce** while keeping **100% of the privacy, cost control, and human sign-off**.
+I build small, checkable safety habits for AI agents: check work against real sources, retry differently when something fails, and stage repeatable lessons as **drafts** a human approves. Everything here is an experimental reference design. None of it is financial, tax or legal advice.
 
-## The Three-Layer Stack
+## The repos
 
-| Layer | Repository | What It Protects |
+| Repo | What it does today | Status |
 | :--- | :--- | :--- |
-| **1. Fleet Control Plane** | [`org-alignment`](https://github.com/RandoBrandopocalypse/org-alignment) | **Your Wallet & Attention.** Compresses always-loaded agent charters to ≤150 words (`Usage = W × R × S`), eliminates noisy room-wake cascades, enforces atomic file locks (`claim.sh`), and funnels changes through one binding human `Approve` tap. |
-| **2. Epistemic Firewall** | [`no-bullshit-goggles`](https://github.com/RandoBrandopocalypse/no-bullshit-goggles) | **Your Truth & Security.** Write-locks user intent (`G0`), runs deterministic Python verification (`goggles_lint.py` with three-state `true \| false \| unknown` scanning, DOM quote checks, and MinHash deduplication), quarantines rejected hype in **The Incinerator** (`B0–B4` append-only ledger), and emits closed `nbg.handoff/1` JSON contracts. |
-| **3. Contract-Bound Execution** | [`brokerage-tax-desk`](https://github.com/RandoBrandopocalypse/brokerage-tax-desk) | **Your Money & Irreversible Actions.** Reference implementation proving safe financial automation: refuses to run without an unexpired `nbg.handoff/1` contract, halts and emits a typed `GAP` request whenever live external state is `null`, checks 61-day wash-sale windows, and stops at `stage` (`previewId`) until a human explicitly approves. |
+| [`org-alignment`](https://github.com/RandoBrandopocalypse/org-alignment) | Templates for a team of agents (short charters, one A0/A1/A2 approval rule, a weekly hygiene routine) and `claim_lock.py`, a standard-library claim lock so two agents don't do the same job. | Experimental |
+| [`no-bullshit-goggles`](https://github.com/RandoBrandopocalypse/no-bullshit-goggles) | A research checklist skill plus helpers: source-tier hints, a three-state affiliate scan, a quote-in-page check, shingle Jaccard similarity for reprints, a private append-only ledger, and a validator for signed, expiring hand-off contracts. | Experimental |
+| [`action-gate`](https://github.com/RandoBrandopocalypse/action-gate) | A stage-only gate: validates the signed contract first, returns `GAP_REQUIRED` with zero staged actions when anything is missing or unverified, enforces amount and count limits in Python, and stops with `requires_human_ack: true`. Example: approving a contractor quote. | Experimental |
+| `brokerage-tax-desk` | Archived early prototype. Not maintained; superseded by `action-gate`. | Archived |
 
-## Core Design Principles
+Every repo has a `tests/` folder and a GitHub Actions workflow that runs it.
 
-1. **Deterministic Code Over Prompt Hopes:** Schemas (`additionalProperties: false`), quote verification, wash-sale windows, and token budgets are enforced in standard-library Python—never left to model vibes.
-2. **Null-Fill Prohibition (`GAP` Over Guessing):** If an agent doesn't have live verified data (like external IRA balances or unverified account state), it halts cleanly and asks rather than hallucinating defaults.
-3. **Human-in-the-Loop Sovereignty:** Agents research, verify, rank, and stage; humans hold the keys to money, external posts, logins, and final execution.
+## What this does NOT do
+
+- It does not make agents safe for real money, and it has not been reviewed by a CPA, lawyer or security auditor.
+- It does not execute, pay, post or file anything. The most it does is *stage* a plan for a person to approve.
+- It does not enforce token budgets or cut usage by any measured amount; the charter template only asks for short instructions.
+- The skills are instructions, not enforcement. Only the scripts are code, and each claim they make has a test.
+- The contract signature (HMAC) stops edits by anyone without the key; it does not stop someone who has your key.
+
+## Principles
+
+1. **Check against the real source** before saying "done", and label anything unchecked as unverified.
+2. **Missing data means stop and ask** (`GAP`), never guess.
+3. **Humans approve anything irreversible.** Agents may research, compute and stage.
+4. **Lessons become drafts, not live edits.** No agent rewrites its own skills.
