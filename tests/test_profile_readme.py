@@ -22,9 +22,19 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertRegex(README, r"(not|None of it is) financial, tax or legal advice")
 
     def test_lists_the_current_repos(self):
-        for repo in ("org-alignment", "no-bullshit-goggles", "action-gate", "brandos-skills"):
+        for repo in ("org-alignment", "source-check", "virgil-gate", "brandos-skills"):
             self.assertIn(f"https://github.com/RandoBrandopocalypse/{repo}", README)
         self.assertRegex(README, r"brokerage-tax-desk`? \| Archived")
+
+    def test_keymaker_title_loop_and_credits(self):
+        self.assertTrue(README.startswith("# keymaker\n"))
+        flat = " ".join(README.split())
+        self.assertIn("Peter Drucker's feedback-analysis discipline", flat)
+        steps = ["**Expectation:**", "**Primary check:**", "**Miss:**", "**Draft skill:**", "**Human approve:**"]
+        pos = [README.find(s) for s in steps]
+        self.assertTrue(all(p >= 0 for p in pos) and pos == sorted(pos), pos)
+        self.assertIn("Andrej Karpathy's emphasis on clarity and Lauren Tan's pstack verification-first loop", flat)
+        self.assertRegex(flat, r"Neither is affiliated")
 
 
 if __name__ == "__main__":
