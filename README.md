@@ -1,8 +1,16 @@
 # keymaker
 
+*This is not the résumé of a finished career.*
+
+I'm Brandon. I'm not a programmer. I'm an architect who directs AI builders, and I hold their work to checks a person can read: tests, primary sources, and a human yes before anything irreversible. This profile is that work so far, in public, and I keep adding to it.
+
 ![status: experimental](https://img.shields.io/badge/status-experimental-orange) ![active development](https://img.shields.io/badge/active-development-blue)
 
 **keymaker** is my portfolio of small, checkable safety habits for AI agents, published as RandoBrandopocalypse. Everything here is an experimental reference design. None of it is financial, tax or legal advice.
+
+## Start here
+
+[**post-quantum-hygiene**](https://github.com/RandoBrandopocalypse/post-quantum-hygiene) is the most practical piece today: free skills and a shell script with offline tests, plus a hand-run live check, that check which services already use post-quantum key exchange, and help you keep long-lived secrets off the ones that do not yet. Its facts are dated and labeled, and every source is listed.
 
 ## The loop
 
@@ -18,22 +26,24 @@ Inspiration: Andrej Karpathy's emphasis on clarity and Lauren Tan's pstack verif
 
 ## The repos
 
-| Repo | What it does today | Status |
+| Repo | Role in one line | Status |
 | :--- | :--- | :--- |
+| [`post-quantum-hygiene`](https://github.com/RandoBrandopocalypse/post-quantum-hygiene) | Skills and a shell script that check which services use post-quantum key exchange, and help keep long-lived secrets off those that do not. | [v1.1](https://github.com/RandoBrandopocalypse/post-quantum-hygiene/releases/tag/v1.1), the first tagged release (Dec 2026) |
+| [`source-check`](https://github.com/RandoBrandopocalypse/source-check) | The primary check: a skill and standard-library helpers that test an agent's claim against real sources, with signed, expiring hand-off contracts and a private audit log. `python3 demo.py` runs the loop offline. | Experimental |
+| [`virgil-gate`](https://github.com/RandoBrandopocalypse/virgil-gate) | A stage-only gate: it validates the signed contract first, returns `GAP_REQUIRED` with zero staged actions when anything is missing or unverified, enforces limits in Python, and stops for a human. `python3 demo.py` shows eight cases. | Experimental |
 | [`org-alignment`](https://github.com/RandoBrandopocalypse/org-alignment) | Templates for a team of agents (short charters, one A0/A1/A2 approval rule, a weekly hygiene routine) and `claim_lock.py`, a standard-library claim lock so two agents don't do the same job. | Experimental |
-| [`source-check`](https://github.com/RandoBrandopocalypse/source-check) | The primary check. Entry skills `one-front-door`, `source-check` and `virgil-gate`, plus helpers: source-tier hints, a three-state affiliate scan, a quote-in-page check, shingle Jaccard similarity for reprints, a private append-only ledger, and a validator for signed, expiring hand-off contracts. `python3 demo.py` runs the loop offline. Formerly `no-bullshit-goggles`. | Experimental |
-| [`virgil-gate`](https://github.com/RandoBrandopocalypse/virgil-gate) | A stage-only gate: validates the signed contract first, returns `GAP_REQUIRED` with zero staged actions when anything is missing or unverified, enforces amount and count limits in Python, and stops with `requires_human_ack: true`. Example: approving a contractor quote (`python3 demo.py`). Formerly `action-gate`. | Experimental |
-| [`brandos-skills`](https://github.com/RandoBrandopocalypse/brandos-skills) | Portable agent skills (standard SKILL.md folders). Today: `burn-down-funnel-public`, which funnels projects into 5 → 3 → 1 and gives every task exactly one owner when you ask it to plan or triage. | Experimental |
-| `brokerage-tax-desk` | Archived early prototype. Not maintained; superseded by `virgil-gate`. | Archived |
+| [`brandos-skills`](https://github.com/RandoBrandopocalypse/brandos-skills) | Portable agent skills (standard SKILL.md folders). Today: `burn-down-funnel-public`, which funnels projects into 5 → 3 → 1 and gives every task one owner. | Experimental |
+| [`blorp-industries`](https://github.com/RandoBrandopocalypse/blorp-industries) | Operating-rules writing samples for AI agent teams, plus the source for fifteen public-data Apify Actors. A separate portfolio, not part of the keymaker loop. | Portfolio |
+| [`brokerage-tax-desk`](https://github.com/RandoBrandopocalypse/brokerage-tax-desk) | Archived early prototype. Not maintained; superseded by `virgil-gate`. | Archived |
 
-Every repo has a `tests/` folder and a GitHub Actions workflow that runs it.
+Each of the four keymaker tools (`source-check`, `virgil-gate`, `org-alignment`, `brandos-skills`) has a `tests/` folder and a GitHub Actions workflow that runs it. `post-quantum-hygiene` runs an offline lint and a stubbed script test in CI, and ships a live suite (`tests/run-tests.sh`) that you run yourself: it makes real connections, so its results can change when a provider upgrades.
 
 ## What this does NOT do
 
 - It does not make agents safe for real money, and it has not been reviewed by a CPA, lawyer or security auditor.
 - It does not execute, pay, post or file anything. The most it does is *stage* a plan for a person to approve.
 - It does not enforce token budgets or cut usage by any measured amount; the charter template only asks for short instructions.
-- The skills are instructions, not enforcement. Only the scripts are code, and each claim they make has a test.
+- The skills are instructions, not enforcement. Only the scripts are code, and most of the claims they make have a test.
 - The contract signature (HMAC) stops edits by anyone without the key; it does not stop someone who has your key.
 
 ## Principles
