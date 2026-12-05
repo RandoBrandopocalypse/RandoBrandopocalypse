@@ -10,7 +10,7 @@ I'm Brandon. I'm not a programmer. I'm an architect who directs AI builders, and
 
 ## Start here
 
-[**post-quantum-hygiene**](https://github.com/RandoBrandopocalypse/post-quantum-hygiene) is the most practical piece today: free skills and a tested shell script that check which services already use post-quantum key exchange, and help you keep long-lived secrets off the ones that do not yet. Its facts are dated and labeled, and every source is listed.
+[**post-quantum-hygiene**](https://github.com/RandoBrandopocalypse/post-quantum-hygiene) is the most practical piece today: free skills and a shell script with offline tests, plus a hand-run live check, that check which services already use post-quantum key exchange, and help you keep long-lived secrets off the ones that do not yet. Its facts are dated and labeled, and every source is listed.
 
 ## The loop
 
@@ -28,7 +28,7 @@ Inspiration: Andrej Karpathy's emphasis on clarity and Lauren Tan's pstack verif
 
 | Repo | Role in one line | Status |
 | :--- | :--- | :--- |
-| [`post-quantum-hygiene`](https://github.com/RandoBrandopocalypse/post-quantum-hygiene) | Skills and a test script that check which services use post-quantum key exchange, and keep long-lived secrets off those that do not. | Published Dec 2026 |
+| [`post-quantum-hygiene`](https://github.com/RandoBrandopocalypse/post-quantum-hygiene) | Skills and a shell script that check which services use post-quantum key exchange, and help keep long-lived secrets off those that do not. | [v1.1](https://github.com/RandoBrandopocalypse/post-quantum-hygiene/releases/tag/v1.1), the first tagged release (Dec 2026) |
 | [`source-check`](https://github.com/RandoBrandopocalypse/source-check) | The primary check: a skill and standard-library helpers that test an agent's claim against real sources, with signed, expiring hand-off contracts and a private audit log. `python3 demo.py` runs the loop offline. | Experimental |
 | [`virgil-gate`](https://github.com/RandoBrandopocalypse/virgil-gate) | A stage-only gate: it validates the signed contract first, returns `GAP_REQUIRED` with zero staged actions when anything is missing or unverified, enforces limits in Python, and stops for a human. `python3 demo.py` shows eight cases. | Experimental |
 | [`org-alignment`](https://github.com/RandoBrandopocalypse/org-alignment) | Templates for a team of agents (short charters, one A0/A1/A2 approval rule, a weekly hygiene routine) and `claim_lock.py`, a standard-library claim lock so two agents don't do the same job. | Experimental |
