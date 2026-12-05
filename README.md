@@ -43,7 +43,7 @@ Each of the four keymaker tools (`source-check`, `virgil-gate`, `org-alignment`,
 - It does not make agents safe for real money, and it has not been reviewed by a CPA, lawyer or security auditor.
 - It does not execute, pay, post or file anything. The most it does is *stage* a plan for a person to approve.
 - It does not enforce token budgets or cut usage by any measured amount; the charter template only asks for short instructions.
-- The skills are instructions, not enforcement. Only the scripts are code, and each claim they make has a test.
+- The skills are instructions, not enforcement. Only the scripts are code, and most of the claims they make have a test.
 - The contract signature (HMAC) stops edits by anyone without the key; it does not stop someone who has your key.
 
 ## Principles
