@@ -22,7 +22,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertRegex(README, r"(not|None of it is) financial, tax or legal advice")
 
     def test_lists_the_current_repos(self):
-        for repo in ("post-quantum-hygiene", "org-alignment", "source-check", "virgil-gate", "brandos-skills",
+        for repo in ("post-quantum-hygiene", "org-alignment", "source-check", "virgil-gate", "keymaker-skills",
                      "blorp-industries", "brokerage-tax-desk"):
             self.assertIn(f"https://github.com/RandoBrandopocalypse/{repo}", README)
         self.assertRegex(README, r"brokerage-tax-desk[^|]*\|[^|]*\| Archived")
