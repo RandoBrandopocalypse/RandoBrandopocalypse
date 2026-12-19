@@ -4,7 +4,7 @@
 
 I'm Brandon. I'm not a programmer. I'm an architect who directs AI builders, and I hold their work to checks a person can read: tests, primary sources, and a human yes before anything irreversible. This profile is that work so far, in public, and I keep adding to it.
 
-![status: experimental](https://img.shields.io/badge/status-experimental-orange) ![active development](https://img.shields.io/badge/active-development-blue)
+![status: experimental](https://img.shields.io/badge/status-experimental-orange) ![active development](https://img.shields.io/badge/active-development-blue) [![tests](https://github.com/RandoBrandopocalypse/RandoBrandopocalypse/actions/workflows/tests.yml/badge.svg)](https://github.com/RandoBrandopocalypse/RandoBrandopocalypse/actions/workflows/tests.yml) ![license: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 **keymaker** is my portfolio of small, checkable safety habits for AI agents, published as RandoBrandopocalypse. Everything here is an experimental reference design. None of it is financial, tax or legal advice.
 
@@ -63,3 +63,5 @@ Each of the four keymaker tools (`source-check`, `virgil-gate`, `org-alignment`,
 2. **Missing data means stop and ask** (`GAP`), never guess.
 3. **Humans approve anything irreversible.** Agents may research, compute and stage.
 4. **Lessons become drafts, not live edits.** No agent rewrites its own skills.
+
+License: MIT (see [LICENSE](LICENSE)). Corrections are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
